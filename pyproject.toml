@@ -1,0 +1,39 @@
+[project]
+name = "sls-game-server"
+version = "0.1.0"
+description = "Slay the Spire Game Server - Battle simulator and orchestrator for A2A protocol"
+readme = "README.md"
+requires-python = ">=3.10"
+license = {text = "MIT"}
+authors = [
+    {name = "shuwa"}
+]
+
+dependencies = [
+    "a2a-sdk[http-server]>=0.3.20",
+    "pydantic>=2.12.5",
+    "uvicorn>=0.38.0",
+    "httpx>=0.28.1",
+    "aioconsole>=0.7.0",
+    "slay-the-spire-gym @ git+https://github.com/dosydon/slay_the_spire_gym",
+]
+
+[project.optional-dependencies]
+test = [
+    "pytest>=8.0.0",
+    "pytest-asyncio>=0.24.0",
+    "httpx>=0.28.1",
+]
+
+[project.scripts]
+sls-game-server = "sls_game_server:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.metadata]
+allow-direct-references = true
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/sls_game_server"]
